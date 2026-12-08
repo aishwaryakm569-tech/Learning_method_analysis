@@ -1,5 +1,12 @@
+<<<<<<< HEAD
 .venv/
 __pycache__/
 *.pyc
 student_data.csv
+=======
+.venv/
+__pycache__/
+*.pyc
+student_data.csv
+>>>>>>> ef0d8c4c6fd734ba90e9c9d27ec1cc5346912494
 student_data_v2.csv

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 Student ID,Concept,Learning Method,Study Time,Confidence,Immediate Score,Delayed Score,Retention,Score Difference
 S001,DBMS,Video Learning,32,3,66,61,92.42,-5.0
 S001,DBMS,Practice/Quiz,41,4,83,76,91.57,-7.0
@@ -301,3 +302,306 @@ S025,C Language,Flashcard Learning,59,5,84,76,90.48,-8
 S025,C Language,Mind Mapping,77,4,75,70,93.33,-5
 S025,C Language,Audio Learning,78,2,72,63,87.5,-9
 S025,C Language,Gamified Learning,40,5,91,80,87.91,-11
+=======
+Student ID,Concept,Learning Method,Study Time,Confidence,Immediate Score,Delayed Score,Retention,Score Difference
+S001,DBMS,Video Learning,32,3,66,61,92.42,-5.0
+S001,DBMS,Practice/Quiz,41,4,83,76,91.57,-7.0
+S001,C Language,Notes,43,4,79,69,87.34,-10.0
+S001,C Language,Video Learning,52,5,96,84,87.5,-12.0
+S001,DBMS,Flashcard Learning,65,2,56,43,76.79,-13
+S001,DBMS,Mind Mapping,42,3,69,65,94.2,-4
+S001,DBMS,Audio Learning,72,2,89,86,96.63,-3
+S001,DBMS,Gamified Learning,62,5,57,55,96.49,-2
+S001,C Language,Flashcard Learning,30,3,69,59,85.51,-10
+S001,C Language,Mind Mapping,63,2,90,85,94.44,-5
+S001,C Language,Audio Learning,70,5,69,60,86.96,-9
+S001,C Language,Gamified Learning,62,4,55,41,74.55,-14
+S002,Python,Notes,39,4,77,69,89.61,-8.0
+S002,Python,Video Learning,48,5,94,84,89.36,-10.0
+S002,C++,Practice/Quiz,50,5,90,77,85.56,-13.0
+S002,C++,AI-Assisted Learning,59,2,63,61,96.83,-2.0
+S002,Python,Flashcard Learning,76,3,82,75,91.46,-7
+S002,Python,Mind Mapping,42,3,68,54,79.41,-14
+S002,Python,Audio Learning,46,2,60,52,86.67,-8
+S002,Python,Gamified Learning,31,4,77,66,85.71,-11
+S002,C++,Flashcard Learning,41,2,84,74,88.1,-10
+S002,C++,Mind Mapping,32,5,60,50,83.33,-10
+S002,C++,Audio Learning,43,4,91,86,94.51,-5
+S002,C++,Gamified Learning,70,2,57,45,78.95,-12
+S003,C Language,Practice/Quiz,46,5,88,77,87.5,-11.0
+S003,C Language,AI-Assisted Learning,55,2,61,48,78.69,-13.0
+S003,Java,Notes,57,2,57,54,94.74,-3.0
+S003,Java,Practice/Quiz,66,3,74,69,93.24,-5.0
+S003,C Language,Flashcard Learning,39,4,60,55,91.67,-5
+S003,C Language,Mind Mapping,80,2,79,73,92.41,-6
+S003,C Language,Audio Learning,54,4,65,58,89.23,-7
+S003,C Language,Gamified Learning,47,3,72,59,81.94,-13
+S003,Java,Flashcard Learning,68,2,93,81,87.1,-12
+S003,Java,Mind Mapping,35,3,65,56,86.15,-9
+S003,Java,Audio Learning,49,4,95,82,86.32,-13
+S003,Java,Gamified Learning,60,3,75,61,81.33,-14
+S004,C++,Notes,53,2,55,41,74.55,-14.0
+S004,C++,Practice/Quiz,62,3,72,69,95.83,-3.0
+S004,AIML,Video Learning,64,3,68,62,91.18,-6.0
+S004,AIML,AI-Assisted Learning,73,4,85,77,90.59,-8.0
+S004,C++,Flashcard Learning,74,2,69,67,97.1,-2
+S004,C++,Mind Mapping,76,4,80,74,92.5,-6
+S004,C++,Audio Learning,29,3,91,78,85.71,-13
+S004,C++,Gamified Learning,45,3,96,87,90.62,-9
+S004,AIML,Flashcard Learning,50,5,64,58,90.62,-6
+S004,AIML,Mind Mapping,33,3,90,80,88.89,-10
+S004,AIML,Audio Learning,41,5,92,84,91.3,-8
+S004,AIML,Gamified Learning,48,3,63,53,84.13,-10
+S005,Java,Video Learning,60,3,66,62,93.94,-4.0
+S005,Java,AI-Assisted Learning,69,4,83,77,92.77,-6.0
+S005,DBMS,Notes,71,4,79,70,88.61,-9.0
+S005,DBMS,AI-Assisted Learning,80,5,96,85,88.54,-11.0
+S005,Java,Flashcard Learning,56,2,58,55,94.83,-3
+S005,Java,Mind Mapping,34,3,82,71,86.59,-11
+S005,Java,Audio Learning,29,5,79,68,86.08,-11
+S005,Java,Gamified Learning,54,4,90,88,97.78,-2
+S005,DBMS,Flashcard Learning,68,2,89,75,84.27,-14
+S005,DBMS,Mind Mapping,42,4,62,56,90.32,-6
+S005,DBMS,Audio Learning,52,3,84,82,97.62,-2
+S005,DBMS,Gamified Learning,71,4,87,73,83.91,-14
+S006,AIML,Notes,67,4,77,70,90.91,-7.0
+S006,AIML,AI-Assisted Learning,76,5,94,85,90.43,-9.0
+S006,Python,Video Learning,78,5,90,78,86.67,-12.0
+S006,Python,Practice/Quiz,31,2,63,49,77.78,-14.0
+S006,AIML,Flashcard Learning,36,2,95,89,93.68,-6
+S006,AIML,Mind Mapping,78,3,64,57,89.06,-7
+S006,AIML,Audio Learning,73,3,89,75,84.27,-14
+S006,AIML,Gamified Learning,58,2,93,86,92.47,-7
+S006,Python,Flashcard Learning,56,2,62,55,88.71,-7
+S006,Python,Mind Mapping,78,4,70,68,97.14,-2
+S006,Python,Audio Learning,40,2,60,47,78.33,-13
+S006,Python,Gamified Learning,56,2,89,75,84.27,-14
+S007,DBMS,Video Learning,74,5,88,78,88.64,-10.0
+S007,DBMS,Practice/Quiz,27,2,61,49,80.33,-12.0
+S007,C Language,Notes,29,2,57,55,96.49,-2.0
+S007,C Language,Video Learning,38,3,74,70,94.59,-4.0
+S007,DBMS,Flashcard Learning,33,3,85,75,88.24,-10
+S007,DBMS,Mind Mapping,35,4,88,77,87.5,-11
+S007,DBMS,Audio Learning,52,3,89,75,84.27,-14
+S007,DBMS,Gamified Learning,71,3,74,66,89.19,-8
+S007,C Language,Flashcard Learning,67,4,83,73,87.95,-10
+S007,C Language,Mind Mapping,53,2,70,65,92.86,-5
+S007,C Language,Audio Learning,29,4,56,45,80.36,-11
+S007,C Language,Gamified Learning,60,3,92,87,94.57,-5
+S008,Python,Notes,25,2,55,42,76.36,-13.0
+S008,Python,Video Learning,34,3,72,70,97.22,-2.0
+S008,C++,Practice/Quiz,36,3,68,63,92.65,-5.0
+S008,C++,AI-Assisted Learning,45,4,85,78,91.76,-7.0
+S008,Python,Flashcard Learning,25,2,95,93,97.89,-2
+S008,Python,Mind Mapping,39,2,57,50,87.72,-7
+S008,Python,Audio Learning,29,3,72,60,83.33,-12
+S008,Python,Gamified Learning,56,3,89,85,95.51,-4
+S008,C++,Flashcard Learning,71,5,70,56,80.0,-14
+S008,C++,Mind Mapping,55,5,67,64,95.52,-3
+S008,C++,Audio Learning,31,5,77,69,89.61,-8
+S008,C++,Gamified Learning,51,5,58,46,79.31,-12
+S009,C Language,Practice/Quiz,32,3,66,63,95.45,-3.0
+S009,C Language,AI-Assisted Learning,41,4,83,78,93.98,-5.0
+S009,Java,Notes,43,4,79,71,89.87,-8.0
+S009,Java,Practice/Quiz,52,5,96,86,89.58,-10.0
+S009,C Language,Flashcard Learning,66,2,58,50,86.21,-8
+S009,C Language,Mind Mapping,71,4,61,56,91.8,-5
+S009,C Language,Audio Learning,37,3,89,80,89.89,-9
+S009,C Language,Gamified Learning,33,5,66,60,90.91,-6
+S009,Java,Flashcard Learning,54,3,59,50,84.75,-9
+S009,Java,Mind Mapping,76,2,58,46,79.31,-12
+S009,Java,Audio Learning,59,2,60,46,76.67,-14
+S009,Java,Gamified Learning,79,3,65,57,87.69,-8
+S010,C++,Notes,39,4,77,71,92.21,-6.0
+S010,C++,Practice/Quiz,48,5,94,86,91.49,-8.0
+S010,AIML,Video Learning,50,5,90,79,87.78,-11.0
+S010,AIML,AI-Assisted Learning,59,2,63,50,79.37,-13.0
+S010,C++,Flashcard Learning,56,5,68,60,88.24,-8
+S010,C++,Mind Mapping,28,3,79,77,97.47,-2
+S010,C++,Audio Learning,49,4,84,78,92.86,-6
+S010,C++,Gamified Learning,52,5,64,59,92.19,-5
+S010,AIML,Flashcard Learning,43,3,58,47,81.03,-11
+S010,AIML,Mind Mapping,72,2,75,73,97.33,-2
+S010,AIML,Audio Learning,28,5,87,77,88.51,-10
+S010,AIML,Gamified Learning,35,2,87,84,96.55,-3
+S011,Java,Video Learning,46,5,88,79,89.77,-9.0
+S011,Java,AI-Assisted Learning,55,2,61,50,81.97,-11.0
+S011,DBMS,Notes,57,2,57,43,75.44,-14.0
+S011,DBMS,AI-Assisted Learning,66,3,74,71,95.95,-3.0
+S011,Java,Flashcard Learning,79,3,59,48,81.36,-11
+S011,Java,Mind Mapping,29,3,80,77,96.25,-3
+S011,Java,Audio Learning,61,3,92,81,88.04,-11
+S011,Java,Gamified Learning,27,2,81,69,85.19,-12
+S011,DBMS,Flashcard Learning,62,4,71,66,92.96,-5
+S011,DBMS,Mind Mapping,67,4,70,64,91.43,-6
+S011,DBMS,Audio Learning,50,3,96,90,93.75,-6
+S011,DBMS,Gamified Learning,54,4,59,57,96.61,-2
+S012,AIML,Notes,53,2,55,43,78.18,-12.0
+S012,AIML,AI-Assisted Learning,62,3,72,58,80.56,-14.0
+S012,Python,Video Learning,64,3,68,64,94.12,-4.0
+S012,Python,Practice/Quiz,73,4,85,79,92.94,-6.0
+S012,AIML,Flashcard Learning,54,2,59,49,83.05,-10
+S012,AIML,Mind Mapping,38,4,63,56,88.89,-7
+S012,AIML,Audio Learning,29,3,78,72,92.31,-6
+S012,AIML,Gamified Learning,35,5,89,76,85.39,-13
+S012,Python,Flashcard Learning,44,2,90,84,93.33,-6
+S012,Python,Mind Mapping,67,2,63,57,90.48,-6
+S012,Python,Audio Learning,32,2,90,86,95.56,-4
+S012,Python,Gamified Learning,42,4,93,88,94.62,-5
+S013,DBMS,Video Learning,60,3,66,64,96.97,-2.0
+S013,DBMS,Practice/Quiz,69,4,83,79,95.18,-4.0
+S013,C Language,Notes,71,4,79,72,91.14,-7.0
+S013,C Language,Video Learning,80,5,96,87,90.62,-9.0
+S013,DBMS,Flashcard Learning,70,4,68,56,82.35,-12
+S013,DBMS,Mind Mapping,65,4,87,78,89.66,-9
+S013,DBMS,Audio Learning,41,2,60,48,80.0,-12
+S013,DBMS,Gamified Learning,52,4,57,55,96.49,-2
+S013,C Language,Flashcard Learning,46,3,95,89,93.68,-6
+S013,C Language,Mind Mapping,35,5,90,77,85.56,-13
+S013,C Language,Audio Learning,52,2,62,59,95.16,-3
+S013,C Language,Gamified Learning,69,3,89,87,97.75,-2
+S014,Python,Notes,67,4,77,72,93.51,-5.0
+S014,Python,Video Learning,76,5,94,87,92.55,-7.0
+S014,C++,Practice/Quiz,78,5,90,80,88.89,-10.0
+S014,C++,AI-Assisted Learning,31,2,63,51,80.95,-12.0
+S014,Python,Flashcard Learning,78,4,92,82,89.13,-10
+S014,Python,Mind Mapping,34,5,63,61,96.83,-2
+S014,Python,Audio Learning,44,4,57,50,87.72,-7
+S014,Python,Gamified Learning,38,3,61,54,88.52,-7
+S014,C++,Flashcard Learning,74,5,94,81,86.17,-13
+S014,C++,Mind Mapping,34,3,65,51,78.46,-14
+S014,C++,Audio Learning,76,3,81,79,97.53,-2
+S014,C++,Gamified Learning,36,4,81,67,82.72,-14
+S015,C Language,Practice/Quiz,74,5,88,80,90.91,-8.0
+S015,C Language,AI-Assisted Learning,27,2,61,51,83.61,-10.0
+S015,Java,Notes,29,2,57,44,77.19,-13.0
+S015,Java,Practice/Quiz,38,3,74,72,97.3,-2.0
+S015,C Language,Flashcard Learning,67,3,72,68,94.44,-4
+S015,C Language,Mind Mapping,75,2,79,77,97.47,-2
+S015,C Language,Audio Learning,79,5,69,64,92.75,-5
+S015,C Language,Gamified Learning,77,5,77,71,92.21,-6
+S015,Java,Flashcard Learning,77,3,69,67,97.1,-2
+S015,Java,Mind Mapping,67,3,80,73,91.25,-7
+S015,Java,Audio Learning,42,2,72,65,90.28,-7
+S015,Java,Gamified Learning,66,5,89,82,92.13,-7
+S016,C++,Notes,25,2,55,44,80.0,-11.0
+S016,C++,Practice/Quiz,34,3,72,59,81.94,-13.0
+S016,AIML,Video Learning,36,3,68,65,95.59,-3.0
+S016,AIML,AI-Assisted Learning,45,4,85,80,94.12,-5.0
+S016,C++,Flashcard Learning,26,2,71,67,94.37,-4
+S016,C++,Mind Mapping,62,4,57,54,94.74,-3
+S016,C++,Audio Learning,63,5,77,64,83.12,-13
+S016,C++,Gamified Learning,75,4,82,71,86.59,-11
+S016,AIML,Flashcard Learning,57,2,79,68,86.08,-11
+S016,AIML,Mind Mapping,37,4,57,44,77.19,-13
+S016,AIML,Audio Learning,52,2,88,74,84.09,-14
+S016,AIML,Gamified Learning,59,3,78,70,89.74,-8
+S017,Java,Video Learning,32,3,66,52,78.79,-14.0
+S017,Java,AI-Assisted Learning,41,4,83,80,96.39,-3.0
+S017,DBMS,Notes,43,4,79,73,92.41,-6.0
+S017,DBMS,AI-Assisted Learning,52,5,96,88,91.67,-8.0
+S017,Java,Flashcard Learning,29,4,94,87,92.55,-7
+S017,Java,Mind Mapping,67,2,74,64,86.49,-10
+S017,Java,Audio Learning,44,5,75,67,89.33,-8
+S017,Java,Gamified Learning,69,4,90,86,95.56,-4
+S017,DBMS,Flashcard Learning,37,5,79,67,84.81,-12
+S017,DBMS,Mind Mapping,72,3,94,83,88.3,-11
+S017,DBMS,Audio Learning,44,5,90,88,97.78,-2
+S017,DBMS,Gamified Learning,44,4,68,60,88.24,-8
+S018,AIML,Notes,39,4,77,73,94.81,-4.0
+S018,AIML,AI-Assisted Learning,48,5,94,88,93.62,-6.0
+S018,Python,Video Learning,50,5,90,81,90.0,-9.0
+S018,Python,Practice/Quiz,59,2,63,52,82.54,-11.0
+S018,AIML,Flashcard Learning,75,4,84,75,89.29,-9
+S018,AIML,Mind Mapping,53,3,87,78,89.66,-9
+S018,AIML,Audio Learning,75,3,60,54,90.0,-6
+S018,AIML,Gamified Learning,57,4,60,46,76.67,-14
+S018,Python,Flashcard Learning,40,4,69,55,79.71,-14
+S018,Python,Mind Mapping,37,3,56,54,96.43,-2
+S018,Python,Audio Learning,40,5,94,80,85.11,-14
+S018,Python,Gamified Learning,29,5,81,69,85.19,-12
+S019,DBMS,Video Learning,46,5,88,81,92.05,-7.0
+S019,DBMS,Practice/Quiz,55,2,61,52,85.25,-9.0
+S019,C Language,Notes,57,2,57,45,78.95,-12.0
+S019,C Language,Video Learning,66,3,74,60,81.08,-14.0
+S019,DBMS,Flashcard Learning,61,3,79,70,88.61,-9
+S019,DBMS,Mind Mapping,50,3,64,52,81.25,-12
+S019,DBMS,Audio Learning,69,2,61,47,77.05,-14
+S019,DBMS,Gamified Learning,52,3,66,52,78.79,-14
+S019,C Language,Flashcard Learning,69,5,58,48,82.76,-10
+S019,C Language,Mind Mapping,40,2,84,80,95.24,-4
+S019,C Language,Audio Learning,76,5,88,78,88.64,-10
+S019,C Language,Gamified Learning,63,4,83,72,86.75,-11
+S020,Python,Notes,53,2,55,45,81.82,-10.0
+S020,Python,Video Learning,62,3,72,60,83.33,-12.0
+S020,C++,Practice/Quiz,64,3,68,66,97.06,-2.0
+S020,C++,AI-Assisted Learning,73,4,85,81,95.29,-4.0
+S020,Python,Flashcard Learning,77,5,90,81,90.0,-9
+S020,Python,Mind Mapping,35,5,83,77,92.77,-6
+S020,Python,Audio Learning,73,3,95,89,93.68,-6
+S020,Python,Gamified Learning,74,5,95,90,94.74,-5
+S020,C++,Flashcard Learning,42,5,59,46,77.97,-13
+S020,C++,Mind Mapping,43,3,72,65,90.28,-7
+S020,C++,Audio Learning,45,2,63,59,93.65,-4
+S020,C++,Gamified Learning,39,5,64,51,79.69,-13
+S021,C Language,Practice/Quiz,60,3,66,53,80.3,-13.0
+S021,C Language,AI-Assisted Learning,69,4,83,81,97.59,-2.0
+S021,Java,Notes,71,4,79,74,93.67,-5.0
+S021,Java,Practice/Quiz,80,5,96,89,92.71,-7.0
+S021,C Language,Flashcard Learning,38,2,81,73,90.12,-8
+S021,C Language,Mind Mapping,46,5,81,79,97.53,-2
+S021,C Language,Audio Learning,38,5,79,65,82.28,-14
+S021,C Language,Gamified Learning,62,2,91,83,91.21,-8
+S021,Java,Flashcard Learning,55,2,77,71,92.21,-6
+S021,Java,Mind Mapping,73,5,81,71,87.65,-10
+S021,Java,Audio Learning,72,3,86,81,94.19,-5
+S021,Java,Gamified Learning,42,5,86,84,97.67,-2
+S022,C++,Notes,67,4,77,74,96.1,-3.0
+S022,C++,Practice/Quiz,76,5,94,89,94.68,-5.0
+S022,AIML,Video Learning,78,5,90,82,91.11,-8.0
+S022,AIML,AI-Assisted Learning,31,2,63,53,84.13,-10.0
+S022,C++,Flashcard Learning,49,4,80,67,83.75,-13
+S022,C++,Mind Mapping,35,5,63,52,82.54,-11
+S022,C++,Audio Learning,59,2,80,69,86.25,-11
+S022,C++,Gamified Learning,61,2,60,48,80.0,-12
+S022,AIML,Flashcard Learning,52,3,84,80,95.24,-4
+S022,AIML,Mind Mapping,28,4,79,72,91.14,-7
+S022,AIML,Audio Learning,38,5,75,68,90.67,-7
+S022,AIML,Gamified Learning,73,5,72,58,80.56,-14
+S023,Java,Video Learning,74,5,88,82,93.18,-6.0
+S023,Java,AI-Assisted Learning,27,2,61,53,86.89,-8.0
+S023,DBMS,Notes,29,2,57,46,80.7,-11.0
+S023,DBMS,AI-Assisted Learning,38,3,74,61,82.43,-13.0
+S023,Java,Flashcard Learning,78,5,71,68,95.77,-3
+S023,Java,Mind Mapping,55,2,89,87,97.75,-2
+S023,Java,Audio Learning,47,3,96,93,96.88,-3
+S023,Java,Gamified Learning,74,2,56,51,91.07,-5
+S023,DBMS,Flashcard Learning,37,2,94,90,95.74,-4
+S023,DBMS,Mind Mapping,40,3,85,73,85.88,-12
+S023,DBMS,Audio Learning,32,3,84,71,84.52,-13
+S023,DBMS,Gamified Learning,41,4,65,54,83.08,-11
+S024,AIML,Notes,25,2,55,46,83.64,-9.0
+S024,AIML,AI-Assisted Learning,34,3,72,61,84.72,-11.0
+S024,Python,Video Learning,36,3,68,54,79.41,-14.0
+S024,Python,Practice/Quiz,45,4,85,82,96.47,-3.0
+S024,AIML,Flashcard Learning,63,2,65,59,90.77,-6
+S024,AIML,Mind Mapping,31,2,74,63,85.14,-11
+S024,AIML,Audio Learning,68,5,80,67,83.75,-13
+S024,AIML,Gamified Learning,37,2,92,79,85.87,-13
+S024,Python,Flashcard Learning,78,3,61,48,78.69,-13
+S024,Python,Mind Mapping,74,4,93,79,84.95,-14
+S024,Python,Audio Learning,32,2,77,67,87.01,-10
+S024,Python,Gamified Learning,52,4,59,49,83.05,-10
+S025,DBMS,Video Learning,32,3,66,54,81.82,-12.0
+S025,DBMS,Practice/Quiz,41,4,83,69,83.13,-14.0
+S025,C Language,Notes,43,4,79,75,94.94,-4.0
+S025,C Language,Video Learning,52,5,96,90,93.75,-6.0
+S025,DBMS,Flashcard Learning,66,4,55,47,85.45,-8
+S025,DBMS,Mind Mapping,77,5,61,53,86.89,-8
+S025,DBMS,Audio Learning,48,5,64,56,87.5,-8
+S025,DBMS,Gamified Learning,36,4,94,80,85.11,-14
+S025,C Language,Flashcard Learning,59,5,84,76,90.48,-8
+S025,C Language,Mind Mapping,77,4,75,70,93.33,-5
+S025,C Language,Audio Learning,78,2,72,63,87.5,-9
+S025,C Language,Gamified Learning,40,5,91,80,87.91,-11
+>>>>>>> ef0d8c4c6fd734ba90e9c9d27ec1cc5346912494
