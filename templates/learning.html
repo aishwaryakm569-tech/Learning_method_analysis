@@ -1,0 +1,619 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Learning Activity</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f0ff;
+            color: #292344;
+        }
+
+        header {
+            background: linear-gradient(135deg, #7547bd, #39216d);
+            color: white;
+            padding: 28px 7%;
+        }
+
+        header h1 {
+            margin: 0 0 10px;
+        }
+
+        header p {
+            margin: 6px 0;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 30px auto;
+            padding: 0 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(50, 30, 90, 0.08);
+        }
+
+        h2 {
+            color: #56328f;
+            margin-top: 0;
+        }
+
+        .intro {
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .learning-points {
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        .learning-points li {
+            margin: 12px 0;
+            line-height: 1.6;
+        }
+
+        .example {
+            background: #f3edff;
+            border-left: 4px solid #7547bd;
+            padding: 17px;
+            border-radius: 8px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+
+        .flashcard {
+            background: #f5f0ff;
+            border: 1px solid #d8c9f3;
+            border-radius: 12px;
+            min-height: 160px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            line-height: 1.7;
+        }
+
+        .flashcard strong {
+            color: #56328f;
+            font-size: 19px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        button, .link-button {
+            border: none;
+            background: #6540a3;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        button:hover, .link-button:hover {
+            background: #432576;
+        }
+
+        .mindmap {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .mindmap div {
+            background: #f1eaff;
+            border: 1px solid #d9c8f4;
+            border-radius: 10px;
+            padding: 17px;
+            text-align: center;
+            font-weight: bold;
+            color: #56328f;
+        }
+
+        .question-box {
+            background: #f7f3ff;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 15px;
+            line-height: 1.7;
+        }
+
+        .answer {
+            display: none;
+            margin-top: 12px;
+            color: #286b43;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-top: 22px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d8cfee;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .finish-button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 16px;
+            background: linear-gradient(135deg, #7547bd, #452477);
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .note {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .flash-message {
+            background: #fff0f0;
+            color: #a12626;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 22px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div style="max-width: 1100px; margin: 20px auto 0; padding: 0 20px;">
+    <a href="{{ url_for('home') }}"
+       style="
+           display: inline-block;
+           padding: 11px 24px;
+           background: #6c4ab6;
+           color: white;
+           text-decoration: none;
+           border-radius: 8px;
+           font-size: 15px;
+           font-weight: 600;
+       ">
+        ← Back
+    </a>
+</div>
+
+<header>
+    <h1>{{ material.title }}</h1>
+    <p>Concept: {{ concept }}</p>
+    <p>Learning Method: {{ method }}</p>
+    <p>Student ID: {{ attempt.display_student_id or attempt.student_id }}</p>
+</header>
+
+<div class="container">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash-message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="card">
+        <h2>Introduction</h2>
+        <p class="intro">{{ material.intro }}</p>
+    </div>
+
+    {% if method == "Notes" %}
+
+        <div class="card">
+            <h2>Study Notes</h2>
+
+            <ul class="learning-points">
+                {% for point in material.points %}
+                    <li>{{ point }}</li>
+                {% endfor %}
+            </ul>
+
+            <h3>Example</h3>
+            <div class="example">{{ material.example }}</div>
+        </div>
+
+    {% elif method == "Flashcard Learning" %}
+
+        <div class="card">
+            <h2>Flashcard Learning</h2>
+            <p>Click the card to reveal its answer.</p>
+
+            <div class="flashcard" id="flashcard" onclick="flipCard()">
+                <strong id="card-title">Question</strong>
+                <p id="card-text">Loading flashcards...</p>
+            </div>
+
+            <div class="controls">
+                <button type="button" onclick="previousCard()">Previous</button>
+                <button type="button" onclick="nextCard()">Next</button>
+            </div>
+
+            <p class="note" id="card-count" style="text-align:center;"></p>
+        </div>
+
+    {% elif method == "Mind Mapping" %}
+
+        <div class="card">
+            <h2>Mind Map</h2>
+            <p>Explore the important ideas related to {{ concept }}.</p>
+
+            <div class="mindmap">
+                <div>{{ concept }}</div>
+
+                {% for point in material.points %}
+                    <div>{{ point }}</div>
+                {% endfor %}
+            </div>
+
+            <h3>Example</h3>
+            <div class="example">{{ material.example }}</div>
+        </div>
+
+    {% elif method == "Audio Learning" %}
+
+        <div class="card">
+            <h2>Audio Learning</h2>
+            <p>Listen to the lesson using your browser's text-to-speech feature.</p>
+
+            <div class="question-box" id="audio-content">
+                {{ material.intro }}
+
+                {% for point in material.points %}
+                    {{ point }}.
+                {% endfor %}
+
+                {{ material.example }}
+            </div>
+
+            <div class="controls">
+                <button type="button" onclick="playAudio()">Play Audio</button>
+                <button type="button" onclick="pauseAudio()">Pause</button>
+                <button type="button" onclick="stopAudio()">Stop</button>
+            </div>
+        </div>
+
+    {% elif method == "Video Learning" %}
+
+        <div class="card">
+            <h2>Video Learning</h2>
+            <p>Watch a tutorial related to {{ concept }}.</p>
+
+            <a class="link-button"
+               href="{{ video_search }}"
+               target="_blank"
+               rel="noopener">
+                Find {{ concept }} Tutorial Videos
+            </a>
+
+            <h3>Important Points</h3>
+
+            <ul class="learning-points">
+                {% for point in material.points %}
+                    <li>{{ point }}</li>
+                {% endfor %}
+            </ul>
+
+            <h3>Example</h3>
+            <div class="example">{{ material.example }}</div>
+        </div>
+
+    {% elif method == "AI-Assisted Learning" %}
+
+        <div class="card">
+            <h2>Guided AI-Assisted Learning</h2>
+
+            <p>
+                Study the simplified explanation and key points below.
+                This is a guided learning activity using prepared explanations.
+            </p>
+
+            <ul class="learning-points">
+                {% for point in material.points %}
+                    <li>{{ point }}</li>
+                {% endfor %}
+            </ul>
+
+            <h3>Example</h3>
+            <div class="example">{{ material.example }}</div>
+
+            <div class="question-box">
+                <strong>Think about this:</strong>
+                <p>{{ material.challenge }}</p>
+
+                <button type="button" onclick="revealAnswer()">
+                    Reveal Answer
+                </button>
+
+                <p class="answer" id="challenge-answer">
+                    Answer: {{ material.answer }}
+                </p>
+            </div>
+        </div>
+
+    {% elif method == "Gamified Learning" %}
+
+        <div class="card">
+            <h2>Gamified Learning Challenge</h2>
+            <p>Study the important points and complete the challenge.</p>
+
+            <ul class="learning-points">
+                {% for point in material.points %}
+                    <li>{{ point }}</li>
+                {% endfor %}
+            </ul>
+
+            <div class="question-box">
+                <strong>Challenge:</strong>
+                <p>{{ material.challenge }}</p>
+
+                <button type="button" onclick="revealAnswer()">
+                    Reveal Answer
+                </button>
+
+                <p class="answer" id="challenge-answer">
+                    Answer: {{ material.answer }}
+                </p>
+            </div>
+
+            <h3>Example</h3>
+            <div class="example">{{ material.example }}</div>
+        </div>
+
+    {% else %}
+
+        <div class="card">
+            <h2>Practice-Based Learning</h2>
+
+            <p>Study these key points before taking the test.</p>
+
+            <ul class="learning-points">
+                {% for point in material.points %}
+                    <li>{{ point }}</li>
+                {% endfor %}
+            </ul>
+
+            <h3>Example</h3>
+            <div class="example">{{ material.example }}</div>
+
+            <div class="question-box">
+                <strong>Self-check question:</strong>
+                <p>{{ material.challenge }}</p>
+
+                <button type="button" onclick="revealAnswer()">
+                    Reveal Answer
+                </button>
+
+                <p class="answer" id="challenge-answer">
+                    Answer: {{ material.answer }}
+                </p>
+            </div>
+        </div>
+
+    {% endif %}
+
+    <div class="card">
+        <h2>Learning Details</h2>
+
+        <p>
+            After completing the learning activity, enter the time spent
+            learning and rate your confidence in understanding the concept.
+        </p>
+
+        <form method="POST">
+
+            <div class="form-group">
+                <label for="study_time">Study Time (Minutes)</label>
+
+                <input
+                    type="number"
+                    id="study_time"
+                    name="study_time"
+                    min="0.1"
+                    step="0.1"
+                    placeholder="Enter study time in minutes"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="confidence">Confidence Level</label>
+
+                <select id="confidence" name="confidence" required>
+                    <option value="">Select Confidence Level</option>
+                    <option value="1">1 - Very Low</option>
+                    <option value="2">2 - Low</option>
+                    <option value="3">3 - Moderate</option>
+                    <option value="4">4 - High</option>
+                    <option value="5">5 - Very High</option>
+                </select>
+            </div>
+
+            <p class="note">
+                Your study time and confidence level will be saved
+                along with your quiz attempt.
+            </p>
+
+            <button type="submit" class="finish-button">
+                Save Details & Start Immediate Test →
+            </button>
+
+        </form>
+    </div>
+
+</div>
+
+<script>
+    // FLASHCARD LEARNING
+
+    const cards = {{ material.cards | tojson }};
+
+    let cardIndex = 0;
+    let showingAnswer = false;
+
+    function displayCard() {
+
+        const title = document.getElementById("card-title");
+        const text = document.getElementById("card-text");
+        const count = document.getElementById("card-count");
+
+        if (!cards || cards.length === 0) {
+
+            title.innerText = "No Flashcards Available";
+
+            text.innerText =
+                "Questions are not available for this concept.";
+
+            count.innerText = "";
+
+            return;
+        }
+
+        title.innerText = showingAnswer ? "Answer" : "Question";
+
+        // Flashcards are dictionaries in learning_content.py
+        text.innerText = showingAnswer
+            ? cards[cardIndex].answer
+            : cards[cardIndex].question;
+
+        count.innerText =
+            "Card " + (cardIndex + 1) + " of " + cards.length;
+    }
+
+    function flipCard() {
+
+        if (!cards || cards.length === 0) return;
+
+        showingAnswer = !showingAnswer;
+
+        displayCard();
+    }
+
+    function nextCard() {
+
+        if (!cards || cards.length === 0) return;
+
+        cardIndex = (cardIndex + 1) % cards.length;
+
+        showingAnswer = false;
+
+        displayCard();
+    }
+
+    function previousCard() {
+
+        if (!cards || cards.length === 0) return;
+
+        cardIndex = (cardIndex - 1 + cards.length) % cards.length;
+
+        showingAnswer = false;
+
+        displayCard();
+    }
+
+    // Display the first flashcard when the page loads
+    if (document.getElementById("flashcard")) {
+        displayCard();
+    }
+
+
+    // CHALLENGE ANSWER
+
+    function revealAnswer() {
+
+        const answer = document.getElementById("challenge-answer");
+
+        if (answer) {
+            answer.style.display = "block";
+        }
+    }
+
+
+    // AUDIO LEARNING
+
+    let speech = null;
+
+    function playAudio() {
+
+        if (!("speechSynthesis" in window)) {
+
+            alert("Audio playback is not supported in this browser.");
+
+            return;
+        }
+
+        window.speechSynthesis.cancel();
+
+        const text = document.getElementById("audio-content").innerText;
+
+        speech = new SpeechSynthesisUtterance(text);
+
+        speech.lang = "en-US";
+        speech.rate = 0.9;
+
+        window.speechSynthesis.speak(speech);
+    }
+
+    function pauseAudio() {
+
+        if ("speechSynthesis" in window) {
+            window.speechSynthesis.pause();
+        }
+    }
+
+    function stopAudio() {
+
+        if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+        }
+    }
+
+</script>
+
+</body>
+</html>

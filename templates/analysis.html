@@ -62,11 +62,21 @@
         a {
             display: inline-block;
             margin-top: 20px;
+            margin-right: 5px;
             padding: 10px 15px;
             background-color: #263859;
             color: white;
             text-decoration: none;
             border-radius: 5px;
+        }
+
+        a:hover {
+            background-color: #1c2d47;
+        }
+
+        .back-btn {
+            margin-top: 0;
+            margin-bottom: 15px;
         }
     </style>
 </head>
@@ -74,6 +84,8 @@
 <body>
 
 <div class="container">
+
+    <a href="{{ url_for('home') }}" class="back-btn">← Back to Home</a>
 
     <h2>Concept Wise Learning Analysis</h2>
 

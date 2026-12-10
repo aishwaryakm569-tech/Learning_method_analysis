@@ -72,6 +72,7 @@
         .main {
             margin-left: 245px;
             padding: 25px;
+            min-width: 0;
         }
 
         .topbar {
@@ -123,6 +124,10 @@
             border: none;
             border-radius: 7px;
             cursor: pointer;
+        }
+
+        button:hover {
+            background: #54269a;
         }
 
         .reset-link {
@@ -319,7 +324,7 @@
             line-height: 1.7;
         }
 
-        /* GRAPH 3 EXPLANATION CARDS */
+        /* GRAPH EXPLANATION CARDS */
 
         .graph-explanation {
             display: grid;
@@ -366,7 +371,7 @@
             margin-top: 15px;
         }
 
-        /* GRAPH 4 INSIGHT */
+        /* CONFIDENCE INSIGHT */
 
         .confidence-insight {
             background: #eaf7f4;
@@ -429,38 +434,46 @@
 
         <div class="menu-title">Main Menu</div>
 
-        <a href="/" class="menu-item">🏠 Home</a>
+        <a href="{{ url_for('home') }}">🏠 Home</a>
 
-        <a class="active" href="/dashboard"
+        <a href="{{ url_for('dashboard') }}"
+           data-menu-section="all"
            onclick="showDashboardSection('all', this); return false;">
             ▦ Dashboard
         </a>
 
-        <a href="#student-details"
-           onclick="showDashboardSection('student-details', this); return false;">
-            ♙ Student Details
-        </a>
-
-        <a href="/comparison">▤ Comparison Analysis</a>
-
         <a href="#retentionChart"
+           data-menu-section="retentionChart"
            onclick="showDashboardSection('retentionChart', this); return false;">
             ◷ Knowledge Retention
         </a>
 
         <a href="#confidenceChart"
+           data-menu-section="confidenceChart"
            onclick="showDashboardSection('confidenceChart', this); return false;">
             ☆ Confidence Analysis
         </a>
 
         <a href="#studyChart"
+           data-menu-section="studyChart"
            onclick="showDashboardSection('studyChart', this); return false;">
             ◴ Study Time Analysis
         </a>
 
         <a href="#recommendation"
+           data-menu-section="recommendation"
            onclick="showDashboardSection('recommendation', this); return false;">
             ✦ Recommendation
+        </a>
+
+        <a href="{{ url_for('comparison') }}">
+            ▤ Comparison Analysis
+        </a>
+
+        <a href="{{ url_for('dashboard') }}#student-details"
+           data-menu-section="student-details"
+           onclick="showDashboardSection('student-details', this); return false;">
+            ♙ Student Details
         </a>
 
         <a href="{{ url_for('logout') }}" class="logout-link">
@@ -488,19 +501,21 @@
 
             <h3>Search Individual Student Performance</h3>
 
-            <form action="/dashboard" method="GET">
+            <form action="{{ url_for('dashboard') }}" method="GET">
 
-                <input type="text" name="student_id"
+                <input type="text"
+                       name="student_id"
                        placeholder="Enter Student ID"
                        value="{{ selected_student_id }}">
 
-                <input type="text" name="concept"
+                <input type="text"
+                       name="concept"
                        placeholder="Enter Concept Name"
                        value="{{ selected_concept }}">
 
                 <button type="submit">Search Performance</button>
 
-                <a class="reset-link" href="/dashboard">
+                <a class="reset-link" href="{{ url_for('dashboard') }}">
                     Show All Students
                 </a>
 
@@ -553,7 +568,7 @@
                 <!-- CONCEPT BUTTONS -->
                 <div class="rec-concept-grid">
 
-                    <form action="/dashboard" method="GET">
+                    <form action="{{ url_for('dashboard') }}" method="GET">
                         <input type="hidden" name="student_id"
                                value="{{ selected_student_id }}">
                         <input type="hidden" name="view" value="recommendation">
@@ -565,7 +580,7 @@
                         </button>
                     </form>
 
-                    <form action="/dashboard" method="GET">
+                    <form action="{{ url_for('dashboard') }}" method="GET">
                         <input type="hidden" name="student_id"
                                value="{{ selected_student_id }}">
                         <input type="hidden" name="view" value="recommendation">
@@ -577,7 +592,7 @@
                         </button>
                     </form>
 
-                    <form action="/dashboard" method="GET">
+                    <form action="{{ url_for('dashboard') }}" method="GET">
                         <input type="hidden" name="student_id"
                                value="{{ selected_student_id }}">
                         <input type="hidden" name="view" value="recommendation">
@@ -589,7 +604,7 @@
                         </button>
                     </form>
 
-                    <form action="/dashboard" method="GET">
+                    <form action="{{ url_for('dashboard') }}" method="GET">
                         <input type="hidden" name="student_id"
                                value="{{ selected_student_id }}">
                         <input type="hidden" name="view" value="recommendation">
@@ -601,7 +616,7 @@
                         </button>
                     </form>
 
-                    <form action="/dashboard" method="GET">
+                    <form action="{{ url_for('dashboard') }}" method="GET">
                         <input type="hidden" name="student_id"
                                value="{{ selected_student_id }}">
                         <input type="hidden" name="view" value="recommendation">
@@ -613,7 +628,7 @@
                         </button>
                     </form>
 
-                    <form action="/dashboard" method="GET">
+                    <form action="{{ url_for('dashboard') }}" method="GET">
                         <input type="hidden" name="student_id"
                                value="{{ selected_student_id }}">
                         <input type="hidden" name="view" value="recommendation">
@@ -786,8 +801,10 @@
                 <div class="chart-box view-section"
                      data-view-section="retentionChart"
                      id="retentionChart">
+
                     <h3>5. Knowledge Retention by Learning Method</h3>
                     <canvas id="retentionCanvas"></canvas>
+
                 </div>
 
             </div>
@@ -884,7 +901,6 @@
                     }
                 });
 
-
                 // GRAPH 2: LEARNING METHOD VS SCORE DIFFERENCE
 
                 const scoreDifference = immediateAverages.map((score, index) => {
@@ -929,7 +945,6 @@
                     }
                 });
 
-
                 // GRAPH 3: STUDY TIME VS TEST PERFORMANCE
 
                 const studyPoints = studyTime.map((time, index) => ({
@@ -940,8 +955,6 @@
                     Number.isFinite(point.x) &&
                     Number.isFinite(point.y)
                 );
-
-                // Calculate a linear trendline using the available records.
 
                 function calculateTrendline(points) {
                     if (points.length < 2) {
@@ -991,7 +1004,6 @@
 
                 new Chart(document.getElementById("studyCanvas"), {
                     type: "scatter",
-
                     data: {
                         datasets: [
                             {
@@ -1017,15 +1029,12 @@
                             }
                         ]
                     },
-
                     options: {
                         responsive: true,
-
                         plugins: {
                             legend: {
                                 display: true
                             },
-
                             tooltip: {
                                 callbacks: {
                                     label: function(context) {
@@ -1044,7 +1053,6 @@
                                 }
                             }
                         },
-
                         scales: {
                             x: {
                                 type: "linear",
@@ -1053,7 +1061,6 @@
                                     text: "Study Time (Minutes)"
                                 }
                             },
-
                             y: {
                                 beginAtZero: true,
                                 max: 100,
@@ -1066,10 +1073,10 @@
                     }
                 });
 
-
                 // GRAPH 4: CONFIDENCE LEVEL VS AVERAGE TEST SCORE
 
                 const confidenceValues = confidenceLabels.map(Number);
+
                 const validConfidenceData = confidenceLabels
                     .map((label, index) => ({
                         label: label,
@@ -1081,13 +1088,10 @@
                         Number.isFinite(item.score)
                     );
 
-                // Find the confidence level with the highest average score.
-
                 const insightElement =
                     document.getElementById("confidenceInsight");
 
                 if (validConfidenceData.length > 0) {
-
                     const highestConfidence = validConfidenceData.reduce(
                         (best, current) =>
                             current.score > best.score ? current : best
@@ -1099,7 +1103,6 @@
                         " has the highest average test score of " +
                         highestConfidence.score.toFixed(2) +
                         " marks.";
-
                 } else {
                     insightElement.textContent =
                         "No confidence data is available for analysis.";
@@ -1107,10 +1110,8 @@
 
                 new Chart(document.getElementById("confidenceCanvas"), {
                     type: "bar",
-
                     data: {
                         labels: confidenceLabels,
-
                         datasets: [{
                             label: "Average Immediate Test Score",
                             data: confidenceScores,
@@ -1119,21 +1120,17 @@
                             barPercentage: 0.65
                         }]
                     },
-
                     options: {
                         responsive: true,
-
                         layout: {
                             padding: {
                                 top: 25
                             }
                         },
-
                         plugins: {
                             legend: {
                                 display: true
                             },
-
                             datalabels: {
                                 anchor: "end",
                                 align: "top",
@@ -1146,7 +1143,6 @@
                                     return Number(value).toFixed(2);
                                 }
                             },
-
                             tooltip: {
                                 callbacks: {
                                     label: function(context) {
@@ -1157,7 +1153,6 @@
                                 }
                             }
                         },
-
                         scales: {
                             y: {
                                 beginAtZero: true,
@@ -1167,7 +1162,6 @@
                                     text: "Average Test Score (Marks)"
                                 }
                             },
-
                             x: {
                                 title: {
                                     display: true,
@@ -1176,29 +1170,23 @@
                             }
                         }
                     },
-
                     plugins: [ChartDataLabels]
                 });
-
 
                 // GRAPH 5: KNOWLEDGE RETENTION
 
                 new Chart(document.getElementById("retentionCanvas"), {
                     type: "bar",
-
                     data: {
                         labels: methodLabels,
-
                         datasets: [{
                             label: "Average Retention (%)",
                             data: retentionAverages,
                             backgroundColor: "#e91e63"
                         }]
                     },
-
                     options: {
                         responsive: true,
-
                         scales: {
                             y: {
                                 beginAtZero: true
@@ -1206,7 +1194,6 @@
                         }
                     }
                 });
-
             </script>
 
         {% elif not not_found %}
@@ -1233,17 +1220,20 @@
             const chartContainer =
                 document.querySelector(".chart-container");
 
+            // Show or hide the requested dashboard section.
             sections.forEach(function(section) {
 
                 const sectionType =
                     section.getAttribute("data-view-section");
 
-                section.hidden =
-                    sectionName !== "all" &&
-                    sectionType !== sectionName;
-
+                if (sectionName === "all") {
+                    section.hidden = false;
+                } else {
+                    section.hidden = sectionType !== sectionName;
+                }
             });
 
+            // Adjust graph layout.
             if (chartContainer) {
                 chartContainer.classList.toggle(
                     "single-view",
@@ -1251,6 +1241,7 @@
                 );
             }
 
+            // Update active menu item.
             menuLinks.forEach(function(link) {
                 link.classList.remove("active");
             });
@@ -1259,8 +1250,47 @@
                 clickedLink.classList.add("active");
             }
 
+            // Refresh chart dimensions after showing a section.
             window.dispatchEvent(new Event("resize"));
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
         }
+
+        // Set the correct section when the dashboard loads.
+        document.addEventListener("DOMContentLoaded", function() {
+
+            const hash = window.location.hash;
+
+            const sectionMap = {
+                "#student-details": "student-details",
+                "#retentionChart": "retentionChart",
+                "#confidenceChart": "confidenceChart",
+                "#studyChart": "studyChart",
+                "#recommendation": "recommendation"
+            };
+
+            if (sectionMap[hash]) {
+
+                const sectionName = sectionMap[hash];
+
+                const link = document.querySelector(
+                    '[data-menu-section="' + sectionName + '"]'
+                );
+
+                showDashboardSection(sectionName, link);
+
+            } else {
+
+                const dashboardLink = document.querySelector(
+                    '[data-menu-section="all"]'
+                );
+
+                showDashboardSection("all", dashboardLink);
+            }
+        });
     </script>
 
 </body>

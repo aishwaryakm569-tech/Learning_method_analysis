@@ -4,7 +4,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Learning Method Analysis</title>
 
     <style>
@@ -15,98 +14,119 @@
         body {
             margin: 0;
             font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #4b168f, #8950c8, #c084fc);
-            min-height: 100vh;
-            color: #333;
+            background: #f4f0ff;
+            color: #292344;
         }
 
         nav {
-            background: white;
-            padding: 18px;
+            background: #39216d;
+            padding: 16px 7%;
             display: flex;
-            justify-content: center;
+            justify-content: space-between;
+            align-items: center;
             flex-wrap: wrap;
-            gap: 25px;
+            gap: 12px;
+        }
+
+        nav h2 {
+            color: white;
+            margin: 0;
         }
 
         nav a {
+            color: white;
             text-decoration: none;
-            color: #6424a0;
-            font-weight: bold;
-            font-size: 15px;
-        }
-
-        nav a:hover {
-            color: #c084fc;
+            margin-left: 18px;
+            font-size: 14px;
         }
 
         .container {
-            max-width: 650px;
-            margin: 35px auto;
-            padding: 30px;
+            max-width: 700px;
+            margin: 45px auto;
+            padding: 35px;
             background: white;
             border-radius: 18px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            box-shadow: 0 8px 30px rgba(50, 30, 90, 0.12);
         }
 
         h1 {
             text-align: center;
-            color: #6424a0;
-            margin-bottom: 10px;
+            color: #4b2b85;
+            margin-top: 0;
         }
 
         .subtitle {
             text-align: center;
             color: #777;
-            margin-bottom: 25px;
+            line-height: 1.6;
+            margin-bottom: 30px;
         }
 
         label {
             display: block;
-            margin-top: 15px;
-            margin-bottom: 7px;
+            margin: 18px 0 8px;
             font-weight: bold;
-            color: #542080;
         }
 
         input, select {
             width: 100%;
-            padding: 12px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
+            padding: 13px;
+            border: 1px solid #d8cfee;
+            border-radius: 9px;
             font-size: 15px;
+            background: #fff;
         }
 
         input:focus, select:focus {
             outline: none;
-            border-color: #8950c8;
+            border-color: #7547bd;
+            box-shadow: 0 0 0 3px rgba(117, 71, 189, 0.12);
         }
 
         button {
             width: 100%;
-            padding: 14px;
-            margin-top: 25px;
-            background: linear-gradient(135deg, #6424a0, #a855d8);
-            color: white;
+            margin-top: 28px;
+            padding: 15px;
             border: none;
-            border-radius: 8px;
-            font-size: 17px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #7547bd, #452477);
+            color: white;
+            font-size: 16px;
             font-weight: bold;
             cursor: pointer;
         }
 
         button:hover {
-            background: #4b168f;
+            opacity: 0.92;
+        }
+
+        .instructions {
+            background: #f4efff;
+            border-left: 4px solid #7547bd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 22px;
+            line-height: 1.7;
+            color: #51446e;
+            font-size: 14px;
+        }
+
+        .flash {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            background: #fff0f0;
+            color: #a12626;
         }
 
         @media(max-width: 600px) {
             .container {
-                margin: 20px 12px;
-                padding: 20px;
+                margin: 20px;
+                padding: 22px;
             }
 
             nav {
-                gap: 15px;
+                justify-content: center;
             }
         }
     </style>
@@ -114,87 +134,84 @@
 
 <body>
 
-    <nav>
-        <a href="/">Home</a>
-        <a href="/dashboard">Dashboard</a>
-        <a href="/comparison">Comparison</a>
-        <a href="/analysis">Analysis</a>
-    </nav>
+<nav>
+    <h2>Student Learning Data</h2>
 
-    <div class="container">
-
-        <h1>Learning Method Analysis</h1>
-
-        <p class="subtitle">
-            Analyze Learning Effectiveness and Knowledge Retention
-        </p>
-
-        <form action="/analyze" method="POST">
-
-            <label>Student ID</label>
-            <input type="text"
-                   name="student_id"
-                   placeholder="Enter Student ID"
-                   required>
-
-            <label>Concept Name</label>
-            <input type="text"
-                   name="concept"
-                   placeholder="Enter Concept Name"
-                   required>
-
-            <label>Learning Method</label>
-            <select name="learning_method" required>
-                <option value="">Select Learning Method</option>
-                <option value="Notes">Notes</option>
-                <option value="Video Learning">Video Learning</option>
-                <option value="Practice/Quiz">Practice/Quiz</option>
-                <option value="AI-Assisted Learning">AI-Assisted Learning</option>
-            </select>
-
-            <label>Study Time (Minutes)</label>
-            <input type="number"
-                   name="study_time"
-                   min="0"
-                   step="any"
-                   placeholder="Enter Study Time"
-                   required>
-
-            <label>Confidence Level</label>
-            <select name="confidence" required>
-                <option value="">Select Confidence Level</option>
-                <option value="1">1 - Very Low</option>
-                <option value="2">2 - Low</option>
-                <option value="3">3 - Average</option>
-                <option value="4">4 - High</option>
-                <option value="5">5 - Very High</option>
-            </select>
-
-            <label>Immediate Test Score (0-100)</label>
-            <input type="number"
-                   name="immediate_score"
-                   min="0"
-                   max="100"
-                   step="any"
-                   placeholder="Enter Immediate Score"
-                   required>
-
-            <label>Delayed Test Score (0-100)</label>
-            <input type="number"
-                   name="delayed_score"
-                   min="0"
-                   max="100"
-                   step="any"
-                   placeholder="Enter Delayed Score"
-                   required>
-
-            <button type="submit">
-                Analyze Learning Performance
-            </button>
-
-        </form>
-
+    <div>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('analysis') }}">Analysis</a>
+        <a href="{{ url_for('delayed_tests') }}">Delayed Tests</a>
     </div>
+</nav>
+
+<div class="container">
+
+    <h1>Learning Method Analysis</h1>
+
+    <p class="subtitle">
+        Select a concept and learning method to begin your learning activity.
+    </p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form action="{{ url_for('analyze') }}" method="POST">
+
+        <label>Student ID</label>
+
+        <input
+            type="text"
+            name="student_id"
+            value="{{ student_id }}"
+            required
+        >
+
+        <label>Select Concept</label>
+
+        <select name="concept" required>
+            <option value="">Choose Concept</option>
+            <option value="DBMS">DBMS</option>
+            <option value="Python">Python</option>
+            <option value="C Language">C Language</option>
+            <option value="C++">C++</option>
+            <option value="Java">Java</option>
+            <option value="AIML">Artificial Intelligence and Machine Learning</option>
+        </select>
+
+        <label>Select Learning Method</label>
+
+        <select name="learning_method" required>
+            <option value="">Choose Learning Method</option>
+            <option value="Practice/Quiz">Practice / Quiz</option>
+            <option value="Video Learning">Video Learning</option>
+            <option value="Notes">Notes</option>
+            <option value="AI-Assisted Learning">AI-Assisted Learning</option>
+            <option value="Flashcard Learning">Flashcard Learning</option>
+            <option value="Mind Mapping">Mind Mapping</option>
+            <option value="Audio Learning">Audio Learning</option>
+            <option value="Gamified Learning">Gamified Learning</option>
+        </select>
+
+        <div class="instructions">
+            <strong>How it works:</strong>
+            <ol>
+                <li>Select your concept and preferred learning method.</li>
+                <li>Complete the learning activity provided.</li>
+                <li>Enter your study time and confidence level.</li>
+                <li>Take the immediate test.</li>
+                <li>Take the delayed test after 4 days.</li>
+            </ol>
+        </div>
+
+        <button type="submit">Start Learning →</button>
+
+    </form>
+
+</div>
 
 </body>
 </html>

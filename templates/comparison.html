@@ -4,7 +4,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Student Learning Data</title>
 
     <style>
@@ -14,386 +13,507 @@
 
         body {
             margin: 0;
-            padding: 30px;
             font-family: Arial, sans-serif;
-            background: #f5f0ff;
-            color: #17113b;
+            background: #f4f1fb;
+            color: #29213d;
         }
 
-        .container {
-            max-width: 1500px;
-            margin: auto;
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 245px;
+            height: 100vh;
+            background: linear-gradient(180deg, #32106f, #673ab7);
+            padding: 25px 15px;
+            overflow-y: auto;
         }
 
-        /* TOP TITLE BANNER */
-
-        .header-banner {
-            background: linear-gradient(110deg, #6246bd, #48249c);
+        .brand {
             color: white;
-            padding: 25px 30px;
-            border-radius: 22px;
+            font-size: 21px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .menu-title {
+            color: #d8c7f5;
+            font-size: 12px;
+            margin: 20px 12px 12px;
+            text-transform: uppercase;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 13px 12px;
+            margin: 5px 0;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #8b5bd1;
+        }
+
+        .sidebar a.logout-link {
+            margin-top: 28px;
+            border-top: 1px solid #ffffff40;
+            border-radius: 0 0 8px 8px;
+            padding-top: 18px;
+        }
+
+        .main {
+            margin-left: 245px;
+            padding: 25px;
+            min-width: 0;
+        }
+
+        .topbar {
+            background: white;
+            padding: 18px 22px;
+            border-radius: 12px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 15px;
-            margin-bottom: 22px;
-            box-shadow: 0 5px 18px #54269a25;
+            gap: 10px;
+            flex-wrap: wrap;
+            box-shadow: 0 3px 12px #34205a12;
         }
 
-        .header-title {
+        .topbar h2 {
+            color: #55269a;
+            margin: 0;
+        }
+
+        .page-heading {
+            color: #492080;
+            margin: 25px 0 15px;
+        }
+
+        .details-box {
+            background: white;
+            padding: 22px;
+            border-radius: 13px;
+            margin: 20px 0;
+            box-shadow: 0 3px 12px #34205a12;
+            overflow-x: auto;
+        }
+
+        .details-box h2 {
+            color: #54269a;
+            margin-top: 0;
+        }
+
+        /* Student ID Search */
+
+        .search-container {
+            background: #faf8ff;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #e8def8;
+            margin-bottom: 22px;
+        }
+
+        .search-title {
+            color: #54269a;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .search-box {
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 20px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-box input {
             flex: 1;
-        }
-
-        .header-title .cap {
-            font-size: 55px;
-        }
-
-        .header-title h1 {
-            font-size: 36px;
-            margin: 0;
-            text-align: center;
-        }
-
-        .project-label {
-            background: #eee7ff;
-            color: #21104e;
-            padding: 13px 22px;
-            border-radius: 30px;
-            font-size: 17px;
-            font-weight: bold;
-            white-space: nowrap;
-        }
-
-        /* NAVIGATION BUTTONS */
-
-        .navigation {
-           display: flex;
-           justify-content: center;
-           align-items: center;
-           flex-wrap: wrap;
-           gap: 15px;
-           margin-top: 0;
-           margin-bottom: 22px;
-
-        }
-
-        .navigation a {
-            display: inline-block;
-            padding: 13px 20px;
-            background: #5932a9;
-            color: white;
-            text-decoration: none;
+            min-width: 180px;
+            padding: 13px 15px;
+            border: 1px solid #d8c9f5;
             border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .search-box input:focus {
+            border-color: #805ad5;
+            box-shadow: 0 0 5px #805ad540;
+        }
+
+        .search-btn,
+        .clear-btn {
+            padding: 13px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
             font-weight: bold;
-            transition: 0.3s;
+            font-size: 14px;
         }
 
-        .navigation a:hover {
-            background: #7b55c5;
-            transform: translateY(-2px);
+        .search-btn {
+            background: #673ab7;
+            color: white;
         }
 
-        /* TABLE CONTAINER */
+        .search-btn:hover {
+            background: #512795;
+        }
 
-        .table-container {
-            width: 100%;
-            overflow-x: auto;
-            border: 2px solid #6844c4;
-            border-radius: 18px;
-            background: white;
+        .clear-btn {
+            background: #eee7f8;
+            color: #54269a;
+        }
+
+        .clear-btn:hover {
+            background: #ded0f2;
+        }
+
+        .search-hint {
+            color: #777;
+            font-size: 12px;
+            margin: 10px 0 0;
+        }
+
+        .search-count {
+            color: #673ab7;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 12px;
         }
 
         table {
             width: 100%;
-            min-width: 1250px;
             border-collapse: collapse;
+            min-width: 1100px;
         }
 
-        thead th {
-            background: linear-gradient(110deg, #6343b7, #5030a5);
+        th, td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #eee8f5;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        th {
             color: white;
-            padding: 19px 12px;
-            text-align: center;
-            font-size: 17px;
-            line-height: 1.4;
-            border-right: 1px solid #d7c8ff;
+            background: #673ab7;
         }
 
-        tbody td {
-            padding: 15px 12px;
-            text-align: center;
-            font-size: 16px;
-            border-right: 1px solid #d7c8ff;
-            border-bottom: 1px solid #d7c8ff;
-            color: #17113b;
+        tr:hover {
+            background: #f8f5ff;
         }
 
-        tbody tr:nth-child(odd) td {
-            background: #ffffff;
-        }
-
-        tbody tr:nth-child(even) td {
-            background: #f7f3ff;
-        }
-
-        tbody tr:hover td {
-            background: #eee5ff;
-        }
-
-        /* STUDENT ID GROUP */
-
-        td.student-id {
-            background: #e9e0ff !important;
-            color: #21104e;
-            font-size: 22px;
-            font-weight: bold;
-            vertical-align: middle;
-            border-right: 2px solid #b8a0ee;
-        }
-
-        tr.student-start td {
-            border-top: 2px solid #6844c4;
-        }
-
-        /* ACTION BUTTONS */
-
-        .action-buttons {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
+        .action-btn {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 6px;
+            color: white;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+            margin: 2px;
         }
 
         .edit-btn {
-            display: inline-block;
-            background: #6844c4;
-            color: white;
-            border: none;
-            padding: 9px 13px;
-            border-radius: 7px;
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: bold;
-            text-decoration: none;
+            background: #673ab7;
         }
 
-        .edit-btn:hover {
-            background: #48249c;
+        .delete-btn {
+            background: #d9534f;
         }
-
-        .remove-btn {
-            background: #dc3545;
-            color: white;
-            border: none;
-            padding: 9px 13px;
-            border-radius: 7px;
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: bold;
-        }
-
-        .remove-btn:hover {
-            background: #b02a37;
-        }
-
-        /* BOTTOM BANNER */
-
-        .bottom-banner {
-            margin: 25px 5px 0;
-            padding: 22px;
-            background: linear-gradient(110deg, #e1d5ff, #d5c5ff);
-            border-radius: 22px;
-            text-align: center;
-            color: #30116f;
-            font-size: 23px;
-            font-weight: bold;
-        }
-
-        .bottom-banner span {
-            font-size: 30px;
-            margin-right: 15px;
-            vertical-align: middle;
-        }
-
-        /* EMPTY MESSAGE */
 
         .empty-message {
-            background: white;
-            padding: 35px;
-            text-align: center;
-            border-radius: 15px;
+            padding: 20px;
+            background: #f6f1ff;
+            border-radius: 8px;
             color: #54269a;
-            font-size: 17px;
+            text-align: center;
         }
 
-        /* MOBILE RESPONSIVENESS */
-
-        @media (max-width: 768px) {
-            body {
-                padding: 12px;
-            }
-
-            .header-banner {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .header-title {
-                flex-direction: column;
-                gap: 5px;
-            }
-
-            .header-title h1 {
-                font-size: 25px;
-            }
-
-            .header-title .cap {
-                font-size: 40px;
-            }
-
-            .bottom-banner {
-                font-size: 18px;
-            }
+        .message {
+            padding: 12px;
+            border-radius: 8px;
+            margin: 15px 0;
+            background: #fff0f0;
+            color: #a12b2b;
         }
 
+        @media (max-width: 900px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+        }
     </style>
 </head>
 
 <body>
 
-<div class="container">
+    <aside class="sidebar">
 
-    <!-- TOP BANNER -->
+        <div class="brand">Learning Analytics</div>
 
-    <div class="header-banner">
+        <div class="menu-title">Main Menu</div>
 
-        <div class="header-title">
-            <span class="cap">🎓</span>
-            <h1>Student Learning Data</h1>
+        <a href="{{ url_for('home') }}">🏠 Home</a>
+
+        <a href="{{ url_for('dashboard') }}">▦ Dashboard</a>
+
+        <a href="{{ url_for('dashboard') }}#retentionChart">
+            ◷ Knowledge Retention
+        </a>
+
+        <a href="{{ url_for('dashboard') }}#confidenceChart">
+            ☆ Confidence Analysis
+        </a>
+
+        <a href="{{ url_for('dashboard') }}#studyChart">
+            ◴ Study Time Analysis
+        </a>
+
+        <a href="{{ url_for('dashboard') }}#recommendation">
+            ✦ Recommendation
+        </a>
+
+        <a href="{{ url_for('comparison') }}" class="active">
+            ▤ Comparison Analysis
+        </a>
+
+        <a href="{{ url_for('dashboard') }}#student-details">
+            ♙ Student Details
+        </a>
+
+        <a href="{{ url_for('logout') }}" class="logout-link">
+            🚪 Logout
+        </a>
+
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <h2>Learning Method Analysis</h2>
+            <span>Student Learning Dashboard</span>
         </div>
 
-    </div>
+        <h2 class="page-heading">Student Learning Data</h2>
 
-    <!-- NAVIGATION BUTTONS -->
+        <div class="details-box">
 
-    <div class="navigation">
+            <h2>Learning Records</h2>
 
-        <a href="{{ url_for('home') }}">Home</a>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
 
-        <a href="{{ url_for('analysis') }}">Analysis</a>
+            {% if records %}
 
-        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <!-- Student ID Search -->
 
-    </div>
+            <div class="search-container">
 
-    <!-- STUDENT TABLE -->
+                <div class="search-title">
+                    🔍 Search Student Records
+                </div>
 
-    {% if records %}
+                <div class="search-box">
 
-    <div class="table-container">
+                    <input
+                        type="text"
+                        id="studentSearch"
+                        placeholder="Enter Student ID..."
+                        autocomplete="off"
+                    >
 
-        <table>
+                    <button
+                        type="button"
+                        class="search-btn"
+                        onclick="searchStudentRecords()">
+                        Search
+                    </button>
 
-            <thead>
-                <tr>
-                    <th>Student ID</th>
-                    <th>Concept</th>
-                    <th>Learning<br>Method</th>
-                    <th>Study Time</th>
-                    <th>Confidence</th>
-                    <th>Immediate<br>Score (%)</th>
-                    <th>Delayed<br>Score (%)</th>
-                    <th>Retention (%)</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
+                    <button
+                        type="button"
+                        class="clear-btn"
+                        onclick="clearStudentSearch()">
+                        Clear
+                    </button>
 
-            <tbody>
+                </div>
 
-                {% for student in records %}
+                <p class="search-hint">
+                    Enter a Student ID to display matching learning records.
+                    Clear the search to view all permitted records.
+                </p>
 
-                <tr {% if loop.first or student["Student ID"] != records[loop.index0 - 1]["Student ID"] %}class="student-start"{% endif %}>
+                <div class="search-count" id="searchCount"></div>
 
-                    {% if loop.first or student["Student ID"] != records[loop.index0 - 1]["Student ID"] %}
+            </div>
 
-                    <td class="student-id"
-                        rowspan="{{ records|selectattr('Student ID', 'equalto', student['Student ID'])|list|length }}">
+            <table id="recordsTable">
 
-                        {{ student["Student ID"] }}
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Concept</th>
+                        <th>Learning Method</th>
+                        <th>Study Time</th>
+                        <th>Confidence</th>
+                        <th>Immediate Score</th>
+                        <th>Delayed Score</th>
+                        <th>Retention (%)</th>
+                        <th>Score Difference</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
 
-                    </td>
+                <tbody>
 
-                    {% endif %}
+                    {% for record in records %}
 
-                    <td>{{ student["Concept"] }}</td>
+                    <tr>
 
-                    <td>{{ student["Learning Method"] }}</td>
+                        <td>{{ record["Student ID"] }}</td>
+                        <td>{{ record["Concept"] }}</td>
+                        <td>{{ record["Learning Method"] }}</td>
+                        <td>{{ record["Study Time"] }}</td>
+                        <td>{{ record["Confidence"] }}</td>
+                        <td>{{ record["Immediate Score"] }}</td>
+                        <td>{{ record["Delayed Score"] }}</td>
+                        <td>{{ record["Retention"] }}</td>
+                        <td>{{ record["Score Difference"] }}</td>
 
-                    <td>{{ student["Study Time"] }}</td>
+                        <td>
 
-                    <td>{{ student["Confidence"] }}</td>
-
-                    <td>{{ student["Immediate Score"] }}</td>
-
-                    <td>{{ student["Delayed Score"] }}</td>
-
-                    <td>{{ student["Retention"] }}%</td>
-
-                    <td>
-
-                        <div class="action-buttons">
-
-                            <!-- EDIT BUTTON -->
-
-                            <a href="{{ url_for('edit_record', record_index=loop.index0) }}"
-                               class="edit-btn">
+                            <a class="action-btn edit-btn"
+                               href="{{ url_for('edit_record', record_index=loop.index0) }}">
                                 Edit
                             </a>
 
-                            <!-- REMOVE BUTTON -->
-
-                            <form action="{{ url_for('delete_record') }}"
-                                  method="POST"
-                                  onsubmit="return confirm('Are you sure you want to remove this record?');">
+                            <form method="POST"
+                                  action="{{ url_for('delete_record') }}"
+                                  style="display:inline;"
+                                  onsubmit="return confirm('Are you sure you want to delete this record?');">
 
                                 <input type="hidden"
                                        name="record_index"
                                        value="{{ loop.index0 }}">
 
-                                <button type="submit" class="remove-btn">
-                                    Remove
+                                <button type="submit"
+                                        class="action-btn delete-btn">
+                                    Delete
                                 </button>
 
                             </form>
 
-                        </div>
+                        </td>
 
-                    </td>
+                    </tr>
 
-                </tr>
+                    {% endfor %}
 
-                {% endfor %}
+                </tbody>
 
-            </tbody>
+            </table>
 
-        </table>
+            <div class="empty-message" id="noSearchResults" style="display:none;">
+                No records found for this Student ID.
+            </div>
 
-    </div>
+            {% else %}
 
-    {% else %}
+                <div class="empty-message">
+                    No student learning records available.
+                </div>
 
-    <div class="empty-message">
-        No student records available.
-        Please submit student details first.
-    </div>
+            {% endif %}
 
-    {% endif %}
+        </div>
 
-</div>
+    </main>
+
+    <script>
+
+        function searchStudentRecords() {
+
+            const searchValue = document
+                .getElementById("studentSearch")
+                .value.trim().toLowerCase();
+
+            const table = document.getElementById("recordsTable");
+
+            if (!table) return;
+
+            const rows = table.querySelectorAll("tbody tr");
+
+            let visibleCount = 0;
+
+            rows.forEach(row => {
+
+                const studentId = row.cells[0]
+                    .textContent.trim().toLowerCase();
+
+                if (studentId.includes(searchValue)) {
+
+                    row.style.display = "";
+                    visibleCount++;
+
+                } else {
+
+                    row.style.display = "none";
+
+                }
+
+            });
+
+            document.getElementById("searchCount").textContent =
+                visibleCount + (visibleCount === 1
+                    ? " matching record found"
+                    : " matching records found");
+
+            document.getElementById("noSearchResults").style.display =
+                visibleCount === 0 ? "block" : "none";
+
+        }
+
+        function clearStudentSearch() {
+
+            document.getElementById("studentSearch").value = "";
+
+            searchStudentRecords();
+
+        }
+
+        document.getElementById("studentSearch")?.addEventListener(
+            "keydown",
+            function(event) {
+                if (event.key === "Enter") {
+                    searchStudentRecords();
+                }
+            }
+        );
+
+        // Show the total number of permitted records initially.
+        if (document.getElementById("recordsTable")) {
+            searchStudentRecords();
+        }
+
+    </script>
 
 </body>
 </html>

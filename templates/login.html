@@ -1,73 +1,686 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Student Login</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Learning Method Analysis</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial;
-            background: linear-gradient(135deg, #32106f, #673ab7);
+            min-height: 100vh;
+            min-height: 100svh;
+            width: 100%;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(125deg, #19083d, #43118d, #7926cf, #a34bea);
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            margin: 0;
+            padding: 20px 35px;
+            overflow-x: hidden;
+            position: relative;
         }
+
+        /* BACKGROUND DECORATIONS */
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        body::before {
+            width: 420px;
+            height: 420px;
+            background: rgba(201, 150, 255, 0.13);
+            top: -160px;
+            right: -100px;
+        }
+
+        body::after {
+            width: 330px;
+            height: 330px;
+            background: rgba(255, 255, 255, 0.08);
+            bottom: -130px;
+            left: -90px;
+        }
+
+        /* MAIN CONTAINER */
+
+        .main-container {
+            width: 100%;
+            max-width: 1750px;
+            min-height: calc(100vh - 40px);
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            align-items: center;
+            gap: clamp(35px, 4vw, 75px);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* LEFT INTRODUCTION */
+
+        .intro-section {
+            color: white;
+            width: 100%;
+            max-width: 850px;
+            padding: 10px;
+        }
+
+        .tagline {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 21px;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.22);
+            border-radius: 50px;
+            color: #f0dcff;
+            font-size: 16px;
+            font-style: italic;
+            margin-bottom: 22px;
+            backdrop-filter: blur(12px);
+        }
+
+        .intro-section h1 {
+            font-size: clamp(43px, 4.2vw, 62px);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -1.7px;
+            margin-bottom: 20px;
+        }
+
+        .intro-section h1 span {
+            background: linear-gradient(90deg, #e5c9ff, #ffffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .description {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #eee2ff;
+            max-width: 780px;
+            margin-bottom: 24px;
+        }
+
+        /* FEATURES */
+
+        .features {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            max-width: 780px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            padding: 12px 18px;
+            min-height: 62px;
+            background: rgba(255,255,255,0.11);
+            border: 1px solid rgba(255,255,255,0.19);
+            border-radius: 15px;
+            font-size: 15px;
+            font-weight: 500;
+            color: white;
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateX(7px);
+            background: rgba(255,255,255,0.20);
+            border-color: rgba(255,255,255,0.4);
+            box-shadow: 0 8px 25px rgba(20,0,50,0.15);
+        }
+
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255,255,255,0.17);
+            border-radius: 13px;
+            font-size: 23px;
+        }
+
+        /* LOGIN CARD */
 
         .login-box {
-            background: white;
-            padding: 35px;
-            width: 320px;
-            border-radius: 12px;
-            text-align: center;
-        }
-
-        h2 {
-            color: #673ab7;
-        }
-
-        input {
-            width: 90%;
-            padding: 12px;
-            margin: 10px 0;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-        }
-
-        button {
             width: 100%;
-            padding: 12px;
-            background: #673ab7;
+            max-width: 530px;
+            justify-self: end;
+            background: rgba(255,255,255,0.98);
+            padding: 32px 38px 28px;
+            border-radius: 27px;
+            text-align: center;
+            box-shadow:
+                0 25px 70px rgba(15,0,45,0.32),
+                0 0 0 1px rgba(255,255,255,0.35);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-box::before {
+            content: "";
+            position: absolute;
+            height: 7px;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(90deg, #a42df0, #6221c5, #c28bff);
+        }
+
+        .login-icon {
+            width: 76px;
+            height: 76px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, #a63af0, #5720bd);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 37px;
+            margin: 0 auto 13px;
+            box-shadow: 0 10px 25px rgba(112,37,202,0.3);
+        }
+
+        .login-box h2 {
+            color: #48128f;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            color: #8069a1;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        /* FLASH MESSAGE */
+
+        .flash-message {
+            color: #a00020;
+            background: #fff0f2;
+            border: 1px solid #ffd0d8;
+            border-radius: 10px;
+            padding: 9px;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+
+        /* INPUTS */
+
+        .input-group {
+            margin-bottom: 13px;
+            position: relative;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 16px 18px;
+            border: 1.5px solid #e2d3f4;
+            border-radius: 13px;
+            font-family: inherit;
+            font-size: 15px;
+            color: #34234b;
+            background: #f9f6ff;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-group input::placeholder {
+            color: #9a89b0;
+        }
+
+        .input-group input:focus {
+            border-color: #8b35dc;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(139,53,220,0.09);
+        }
+
+        .password-wrapper input {
+            padding-right: 55px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 20px;
+            color: #6823b6;
+            padding: 5px;
+        }
+
+        /* LOGIN BUTTON */
+
+        .login-button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 3px;
+            background: linear-gradient(100deg, #a12ce9, #6a20c3, #4c159e);
             color: white;
             border: none;
-            border-radius: 6px;
+            border-radius: 13px;
+            font-family: inherit;
+            font-size: 17px;
+            font-weight: 700;
             cursor: pointer;
+            box-shadow: 0 8px 20px rgba(106,32,195,0.25);
+            transition: all 0.3s ease;
         }
 
-        a {
-            color: #673ab7;
+        .login-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(106,32,195,0.35);
+        }
+
+        /* LINKS */
+
+        .or-divider {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 18px 0 16px;
+            color: #9884b0;
+            font-size: 13px;
+        }
+
+        .or-divider::before,
+        .or-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #e7ddf2;
+        }
+
+        .forgot-link {
+            display: inline-block;
+            color: #7426c3;
+            font-size: 15px;
+            font-weight: 600;
             text-decoration: none;
+            margin-bottom: 18px;
+        }
+
+        .forgot-link:hover,
+        .register-link:hover,
+        .admin-link:hover {
+            color: #a12ce9;
+            text-decoration: underline;
+        }
+
+        .register-text {
+            color: #554c60;
+            font-size: 14px;
+            margin-bottom: 14px;
+        }
+
+        .register-link,
+        .admin-link {
+            color: #7022bb;
+            font-weight: 700;
+            text-decoration: none;
+            margin-left: 4px;
+        }
+
+        .admin-text {
+            border-top: 1px solid #eee7f5;
+            padding-top: 14px;
+            font-size: 14px;
+            color: #554c60;
+        }
+
+        /* SHORT DESKTOP SCREENS */
+
+        @media (min-width: 1001px) and (max-height: 800px) {
+            .main-container {
+                gap: 35px;
+            }
+
+            .tagline {
+                margin-bottom: 15px;
+                padding: 9px 17px;
+            }
+
+            .intro-section h1 {
+                font-size: clamp(38px, 3.7vw, 52px);
+                margin-bottom: 14px;
+            }
+
+            .description {
+                font-size: 14px;
+                line-height: 1.65;
+                margin-bottom: 16px;
+            }
+
+            .features {
+                gap: 8px;
+            }
+
+            .feature {
+                min-height: 53px;
+                padding: 8px 14px;
+                font-size: 13px;
+            }
+
+            .feature-icon {
+                width: 38px;
+                height: 38px;
+                min-width: 38px;
+                font-size: 20px;
+            }
+
+            .login-box {
+                padding: 25px 34px 23px;
+            }
+
+            .login-icon {
+                width: 65px;
+                height: 65px;
+                font-size: 32px;
+                margin-bottom: 9px;
+            }
+
+            .login-box h2 {
+                font-size: 29px;
+            }
+
+            .subtitle {
+                margin-bottom: 15px;
+            }
+
+            .input-group {
+                margin-bottom: 10px;
+            }
+
+            .input-group input {
+                padding: 13px 16px;
+            }
+
+            .login-button {
+                padding: 13px;
+            }
+
+            .or-divider {
+                margin: 13px 0 11px;
+            }
+
+            .forgot-link {
+                margin-bottom: 12px;
+            }
+
+            .register-text {
+                margin-bottom: 10px;
+            }
+
+            .admin-text {
+                padding-top: 10px;
+            }
+        }
+
+        /* TABLET */
+
+        @media (max-width: 1000px) {
+            body {
+                min-height: 100vh;
+                height: auto;
+                overflow-y: auto;
+                padding: 30px 20px;
+            }
+
+            .main-container {
+                min-height: auto;
+                grid-template-columns: 1fr;
+                justify-items: center;
+                gap: 35px;
+            }
+
+            .intro-section {
+                text-align: center;
+                max-width: 750px;
+            }
+
+            .features {
+                margin: auto;
+                text-align: left;
+            }
+
+            .login-box {
+                justify-self: center;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 550px) {
+            body {
+                padding: 20px 14px;
+            }
+
+            .intro-section {
+                padding: 5px;
+            }
+
+            .intro-section h1 {
+                font-size: 30px;
+                letter-spacing: -0.8px;
+            }
+
+            .tagline {
+                font-size: 12px;
+                padding: 8px 13px;
+            }
+
+            .description {
+                font-size: 12px;
+            }
+
+            .feature {
+                font-size: 12px;
+                padding: 9px 11px;
+                min-height: 49px;
+            }
+
+            .feature-icon {
+                width: 34px;
+                height: 34px;
+                min-width: 34px;
+                font-size: 18px;
+            }
+
+            .login-box {
+                padding: 30px 22px 25px;
+                border-radius: 22px;
+            }
+
+            .login-icon {
+                width: 62px;
+                height: 62px;
+                font-size: 29px;
+            }
+
+            .login-box h2 {
+                font-size: 26px;
+            }
+
+            .input-group input {
+                padding: 13px 14px;
+            }
+
+            .login-button {
+                padding: 13px;
+            }
         }
     </style>
 </head>
 
 <body>
-    <div class="login-box">
+
+<div class="main-container">
+
+    <!-- LEFT INTRODUCTION -->
+
+    <section class="intro-section">
+
+        <div class="tagline">
+            🎓 &nbsp; Learn Smarter. Compare Better.
+        </div>
+
+        <h1>
+            Student Learning<br>
+            <span>Method Analysis System</span>
+        </h1>
+
+        <p class="description">
+            A student-focused platform that enables students to learn through
+            different learning methods, compare their effectiveness, and
+            analyse their influence on academic performance and knowledge
+            retention.
+        </p>
+
+        <div class="features">
+
+            <div class="feature">
+                <span class="feature-icon">📚</span>
+                <span>Learn through 8 different learning methods</span>
+            </div>
+
+            <div class="feature">
+                <span class="feature-icon">📊</span>
+                <span>Compare the effectiveness of different learning methods</span>
+            </div>
+
+            <div class="feature">
+                <span class="feature-icon">⏱️</span>
+                <span>Track study time and student performance</span>
+            </div>
+
+            <div class="feature">
+                <span class="feature-icon">📈</span>
+                <span>Analyse immediate and delayed test scores</span>
+            </div>
+
+            <div class="feature">
+                <span class="feature-icon">💡</span>
+                <span>Understand knowledge retention over time</span>
+            </div>
+
+            <div class="feature">
+                <span class="feature-icon">📉</span>
+                <span>Explore learning outcomes through interactive charts</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- RIGHT LOGIN SECTION -->
+
+    <section class="login-box">
+
+        <div class="login-icon">👥</div>
+
         <h2>Student Login</h2>
 
-        <form action="/login" method="POST">
-            <input type="text" name="username"
-                   placeholder="Enter Username" required>
+        <p class="subtitle">
+            Sign in to explore your learning analysis
+        </p>
 
-            <input type="password" name="password"
-                   placeholder="Enter Password" required>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash-message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
 
-            <button type="submit">Login</button>
+        <form action="{{ url_for('login') }}" method="POST">
+
+            <div class="input-group">
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Enter Username"
+                    autocomplete="username"
+                    required>
+            </div>
+
+            <div class="input-group password-wrapper">
+                <input
+                    type="password"
+                    name="password"
+                    id="password"
+                    placeholder="Enter Password"
+                    autocomplete="current-password"
+                    required>
+
+                <button
+                    type="button"
+                    class="toggle-password"
+                    onclick="togglePassword()"
+                    aria-label="Show or hide password">
+                    👁
+                </button>
+            </div>
+
+            <button type="submit" class="login-button">
+                Login
+            </button>
+
         </form>
 
-        <p>Don't have an account?
-            <a href="/register">Register</a>
+        <div class="or-divider">OR</div>
+
+        <a href="{{ url_for('forgot_password') }}" class="forgot-link">
+            🔑 Forgot Password?
+        </a>
+
+        <p class="register-text">
+            Don't have an account?
+            <a href="{{ url_for('register') }}" class="register-link">
+                Register
+            </a>
         </p>
-    </div>
+
+        <p class="admin-text">
+            Are you an administrator?
+            <a href="{{ url_for('admin_login') }}" class="admin-link">
+                Admin Login
+            </a>
+        </p>
+
+    </section>
+
+</div>
+
+<script>
+    function togglePassword() {
+        const password = document.getElementById("password");
+
+        password.type =
+            password.type === "password" ? "text" : "password";
+    }
+</script>
+
 </body>
 </html>

@@ -1,39 +1,98 @@
+
 body {
-    font-family: Arial, sans-serif;
-    background: #f4f6f9;
+    font-family: 'Poppins', Arial, sans-serif;
+    background: linear-gradient(125deg, #f4edff, #eee4ff, #f8f5ff);
     margin: 0;
-    padding: 40px;
+    padding: 35px;
+    min-height: 100vh;
+    box-sizing: border-box;
 }
 
 .container {
-    max-width: 600px;
-    margin: auto;
+    max-width: 680px;
+    margin: 20px auto;
     background: white;
-    padding: 30px;
-    border-radius: 10px;
+    padding: 38px 42px;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(90, 35, 150, 0.13);
+    border: 1px solid #eadcfb;
 }
 
 h1 {
     text-align: center;
+    color: #54149b;
+    font-size: 30px;
+    margin-bottom: 22px;
 }
 
 h2 {
     text-align: center;
+    color: #7022bb;
+    font-size: 25px;
+    margin-bottom: 20px;
 }
 
 label {
-    font-weight: bold;
+    font-weight: 600;
+    color: #403050;
+    font-size: 15px;
+    display: block;
+    margin-top: 15px;
 }
 
 input, select {
     width: 100%;
-    padding: 10px;
-    margin-top: 5px;
+    padding: 13px 14px;
+    margin-top: 7px;
     box-sizing: border-box;
+    border: 1.5px solid #dfd0f0;
+    border-radius: 9px;
+    background: #faf8ff;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus, select:focus {
+    border-color: #8b35dc;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(139, 53, 220, 0.10);
 }
 
 button {
-    padding: 10px 20px;
+    padding: 13px 25px;
     font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
     cursor: pointer;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    background: linear-gradient(100deg, #a12ce9, #6a20c3, #4c159e);
+    box-shadow: 0 6px 15px rgba(106, 32, 195, 0.2);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 20px rgba(106, 32, 195, 0.3);
+}
+
+.back-btn {
+    display: inline-block;
+    background: #54218e;
+    color: white;
+    padding: 12px 23px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 18px;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: #351064;
+    transform: translateY(-2px);
 }

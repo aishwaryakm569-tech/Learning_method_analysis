@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Status</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #4b168f, #8950c8, #c084fc);
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .top-actions {
+            display: flex;
+            justify-content: flex-start;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .top-actions a {
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(135deg, #5b21b6, #8b5cf6);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .top-actions a:hover {
+            opacity: 0.85;
+        }
+
+        h1 {
+            text-align: center;
+            color: #4b168f;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #f8f5ff;
+            border: 1px solid #e3d5ff;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            color: #5b21b6;
+            margin-top: 0;
+        }
+
+        .info {
+            margin: 12px 0;
+            color: #333;
+        }
+
+        .score {
+            font-size: 18px;
+            font-weight: bold;
+            color: #5b21b6;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 20px;
+            background: #eee5ff;
+            color: #5b21b6;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .action-btn {
+            display: inline-block;
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(135deg, #5b21b6, #8b5cf6);
+            padding: 11px 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .action-btn:hover {
+            opacity: 0.85;
+        }
+
+        .empty {
+            text-align: center;
+            color: #666;
+            padding: 25px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 22px;
+            }
+
+            .top-actions {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top-actions">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('delayed_tests') }}">All Delayed Tests</a>
+    </div>
+
+    {% if attempts is defined %}
+
+        <h1>Quiz Status</h1>
+        <p class="subtitle">Track your immediate and delayed test progress.</p>
+
+        {% if attempts %}
+
+            {% for item in attempts %}
+                <div class="card">
+
+                    <h2>{{ item.concept }}</h2>
+
+                    <p class="info">
+                        <strong>Student ID:</strong>
+                        {{ item.display_student_id or item.student_id or 'Not available' }}
+                    </p>
+
+                    <p class="info">
+                        <strong>Learning Method:</strong>
+                        {{ item.learning_method }}
+                    </p>
+
+                    <p class="info score">
+                        Immediate Score:
+                        {{ item.immediate_score }}/100
+                    </p>
+
+                    <p class="info score">
+                        Delayed Score:
+                        {% if item.delayed_score is not none %}
+                            {{ item.delayed_score }}/100
+                        {% else %}
+                            Pending
+                        {% endif %}
+                    </p>
+
+                    <p class="info">
+                        <strong>Delayed Test:</strong>
+                        {{ item.due_display }}
+                    </p>
+
+                    <span class="status">
+                        {% if item.status == 'completed' %}
+                            Completed
+                        {% elif item.ready %}
+                            Ready for Delayed Test
+                        {% else %}
+                            Waiting Period
+                        {% endif %}
+                    </span>
+
+                    <br>
+
+                    {% if item.status == 'completed' %}
+                        <a class="action-btn"
+                           href="{{ url_for('quiz_result', attempt_id=item.id) }}">
+                            View Result
+                        </a>
+
+                    {% elif item.ready %}
+                        <a class="action-btn"
+                           href="{{ url_for('delayed_quiz', attempt_id=item.id) }}">
+                            Start Delayed Test
+                        </a>
+                    {% endif %}
+
+                </div>
+            {% endfor %}
+
+        {% else %}
+            <div class="empty">
+                <h3>No delayed tests found.</h3>
+            </div>
+        {% endif %}
+
+    {% else %}
+
+        <h1>Quiz Status</h1>
+        <p class="subtitle">Your immediate test has been completed successfully.</p>
+
+        <div class="card">
+
+            <h2>{{ attempt.concept }}</h2>
+
+            <p class="info">
+                <strong>Student ID:</strong>
+                {{ attempt.display_student_id or attempt.student_id or 'Not available' }}
+            </p>
+
+            <p class="info">
+                <strong>Learning Method:</strong>
+                {{ attempt.learning_method }}
+            </p>
+
+            <p class="info score">
+                Immediate Score: {{ attempt.immediate_score }}/100
+            </p>
+
+            <p class="info">
+                <strong>Delayed Score:</strong> Pending
+            </p>
+
+            <p class="info">
+                <strong>Delayed Test:</strong> {{ due_display }}
+            </p>
+
+            <span class="status">Waiting Period</span>
+
+            <p class="info">
+                Your delayed test will become available after the waiting period.
+            </p>
+
+            <a class="action-btn"
+               href="{{ url_for('delayed_tests') }}">
+                View All Delayed Tests
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
